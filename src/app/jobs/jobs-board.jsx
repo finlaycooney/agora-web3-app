@@ -272,8 +272,11 @@ const JobsBoard = ({ jobs, unavailable = false }) => {
                                         <span className="text-xs font-mono uppercase tracking-wider">{job.type}</span>
                                     </div>
                                     <h2 className="text-2xl font-bold text-white group-hover:text-cyan-300 transition-colors leading-tight">
+                                        {/* No prefetch: each job page render reads the job
+                                            database, and prefetching every card at once
+                                            starves the small intake connection pool. */}
                                         {job.applicationOpen === false ? job.title : (
-                                            <Link href={jobPath(job)} className="text-inherit no-underline">
+                                            <Link href={jobPath(job)} prefetch={false} className="text-inherit no-underline">
                                                 {job.title}
                                             </Link>
                                         )}
