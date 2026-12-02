@@ -12,13 +12,23 @@ import { Providers } from "./providers";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { LazyMotion, domAnimation } from "framer-motion";
+import AnalyticsRouteGuard from '@/components/analytics/AnalyticsRouteGuard';
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, SITE_NAME, SITE_URL, pageMetadata } from '@/lib/seo';
 
 const outfit = Outfit({ subsets: ['latin'] });
 
 // 3. Metadata for SEO (Only works in Server Components)
+// Site-wide defaults. Pages override title, description and canonical via
+// pageMetadata() from src/lib/seo.js.
 export const metadata = {
-  title: 'Agora4 | High-Fidelity Talent Infrastructure',
-  description: 'The discovery primitive for Web3 talent.',
+  ...pageMetadata({ path: '/' }),
+  metadataBase: new URL(SITE_URL),
+  title: { default: DEFAULT_TITLE, template: `%s | ${SITE_NAME}` },
+  description: DEFAULT_DESCRIPTION,
+  applicationName: SITE_NAME,
+  ...(process.env.GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+    : {}),
 };
 
 export default function RootLayout({ children }) {
@@ -40,6 +50,7 @@ export default function RootLayout({ children }) {
             <FooterVisibility />
           </LazyMotion>
         </Providers>
+        <AnalyticsRouteGuard />
         <Analytics />
         <SpeedInsights />
       </body>

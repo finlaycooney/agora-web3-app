@@ -7,6 +7,10 @@ import { Briefcase, MapPin, DollarSign, ArrowRight, Zap, X } from 'lucide-react'
 import SignalSubmissionModal from '@/components/common/SignalSubmissionModal';
 import JobDetailModal from '@/components/common/JobDetailModal';
 import Beams from '@/components/common/Beams';
+import Link from 'next/link';
+import { jobPath } from '@/lib/job-paths';
+import { track, currentPath } from '@/lib/analytics';
+import { inferJobCategory, jobLocationType } from '@/lib/analytics-events';
 
 const JobsBoard = ({ jobs, unavailable = false }) => {
     const [mounted, setMounted] = useState(false);
@@ -104,6 +108,12 @@ const JobsBoard = ({ jobs, unavailable = false }) => {
             }
             setNotice(null);
             setExpandedJob(fresh);
+            track('job_viewed', {
+                job_id: fresh.id,
+                category: inferJobCategory(fresh.title),
+                location_type: jobLocationType(fresh),
+                view_type: 'modal',
+            });
         } catch {
             if (!aliveRef.current || action !== actionRef.current) return;
             setNotice(null);
@@ -112,6 +122,7 @@ const JobsBoard = ({ jobs, unavailable = false }) => {
 
     const requestApply = async (job) => {
         const action = ++actionRef.current;
+        track('job_apply_clicked', { job_id: job.id, source_page: currentPath() });
         try {
             const fresh = await freshJob(job.id);
             if (!aliveRef.current || action !== actionRef.current) return;
@@ -237,7 +248,7 @@ const JobsBoard = ({ jobs, unavailable = false }) => {
             {/* The Bento Grid */}
             <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
                 <AnimatePresence>
-                    {mounted && liveJobs.map((job, index) => (
+                    {liveJobs.map((job, index) => (
                         <motion.div
                             key={job.id}
                             initial={{ opacity: 0, y: 20 }}
@@ -261,7 +272,11 @@ const JobsBoard = ({ jobs, unavailable = false }) => {
                                         <span className="text-xs font-mono uppercase tracking-wider">{job.type}</span>
                                     </div>
                                     <h3 className="text-2xl font-bold text-white group-hover:text-cyan-300 transition-colors leading-tight">
-                                        {job.title}
+                                        {job.applicationOpen === false ? job.title : (
+                                            <Link href={jobPath(job)} className="text-inherit no-underline">
+                                                {job.title}
+                                            </Link>
+                                        )}
                                     </h3>
                                 </div>
                                 <div className="bg-white/5 p-2 rounded-xl border border-white/10 group-hover:scale-110 group-hover:bg-cyan-500/20 transition-all duration-300">
@@ -323,7 +338,7 @@ const JobsBoard = ({ jobs, unavailable = false }) => {
                     ))}
                 </AnimatePresence>
             </div>
-            {mounted && !loadFailed && liveJobs.length === 0 ? (
+            {!loadFailed && liveJobs.length === 0 ? (
                 <p className="max-w-6xl mx-auto text-center text-sm text-gray-400 font-mono relative z-10">
                     No open positions right now.
                 </p>

@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { Github, Shield, Radio, Layers, CheckCircle2, ArrowRight } from 'lucide-react';
 import DecryptedText from '../magicui/DecryptedText';
+import { track as trackEvent, currentPath } from '@/lib/analytics';
 
 const HEX_CODES = [
     '0x9E37...', '0x3C6E...', '0xDAA6...', '0x78DD...',
@@ -160,7 +161,7 @@ const TalentPortal = () => {
                         ))}
                     </ul>
 
-                    <Link href="/jobs" className="relative inline-block group overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2 focus:ring-offset-slate-900 transition-all hover:shadow-[0_0_30px_rgba(16,185,129,0.4)] mt-4">
+                    <Link href="/jobs" onClick={() => trackEvent('cta_clicked', { cta_id: 'browse_open_roles', location: 'inline', source_page: currentPath() })} className="relative inline-block group overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2 focus:ring-offset-slate-900 transition-all hover:shadow-[0_0_30px_rgba(16,185,129,0.4)] mt-4">
                         <span className="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#10b981_0%,#06b6d4_50%,#10b981_100%)]" />
                         <span className="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950/90 px-8 py-4 text-sm font-bold text-white backdrop-blur-3xl transition-all group-hover:bg-slate-950/70 font-outfit tracking-wide">
                             Browse open roles

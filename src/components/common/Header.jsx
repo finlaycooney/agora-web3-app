@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { track as trackEvent, currentPath } from '@/lib/analytics';
 
 const Header = ({ isVisible }) => {
 
@@ -44,6 +45,7 @@ const Header = ({ isVisible }) => {
 
                             href="/jobs"
                             prefetch={true}
+                            onClick={() => trackEvent('cta_clicked', { cta_id: 'view_jobs', location: 'nav', source_page: currentPath() })}
                             aria-disabled="false"
                             className="nav-link text-white hover:text-[#99ffff] transition duration-500"
                             style={{ opacity: 1, cursor: 'pointer' }}
@@ -57,6 +59,7 @@ const Header = ({ isVisible }) => {
                         <a
                             href="https://medium.com/@agora4xyz"
                             target="_blank"
+                            onClick={() => trackEvent('outbound_contact_clicked', { channel: 'medium', source_page: currentPath() })}
                             rel="noopener noreffer"
                             className="nav-link text-white hover:text-[#99ffff] transition duration-500"
                             style={{ opacity: 1, cursor: 'pointer' }}

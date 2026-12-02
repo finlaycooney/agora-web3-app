@@ -1,6 +1,15 @@
 import React from 'react';
 import Image from 'next/image';
 import './ForEmployers.css';
+import CompanyEnquiryForm from './company-enquiry-form';
+import { pageMetadata } from '@/lib/seo';
+
+export const metadata = pageMetadata({
+    title: 'Hire Crypto, Fintech & Trading Talent',
+    description: 'Agora4 finds and vets engineers, quant researchers and commercial leaders '
+        + 'for crypto, fintech and trading firms. Request a consultation.',
+    path: '/for-employers',
+});
 
 const ForEmployersPage = () => (
     <>
@@ -20,7 +29,7 @@ const ForEmployersPage = () => (
                         We connect innovative companies with the world's leading blockchain
                         engineers, protocol researchers, and DeFi specialists.
                     </p>
-                    <a href="#contact" className="cta-button">
+                    <a href="#enquiry" className="cta-button">
                         Request a Consultation
                     </a>
                 </div>
@@ -96,6 +105,14 @@ const ForEmployersPage = () => (
                             className="section-image-employers"
                         />
                     </div>
+                </div>
+            </section>
+
+            {/* --- Company enquiry --- */}
+            <section id="enquiry" className="section fade-in-section">
+                <div className="content-container-employers">
+                    <h2 className="section-heading-employers">Request a Consultation</h2>
+                    <CompanyEnquiryForm />
                 </div>
             </section>
         </main>
