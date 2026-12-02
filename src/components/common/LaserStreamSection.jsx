@@ -219,7 +219,7 @@ const LaserStreamSection = () => {
 
                     {/* 'See Also' Bottom Card */}
                     <div className="pt-8 border-t border-gray-800/50 mt-8">
-                        <h4 className="text-[10px] text-gray-500 uppercase tracking-[0.2em] mb-4 font-mono font-bold">See Also</h4>
+                        <h3 className="text-[10px] text-gray-500 uppercase tracking-[0.2em] mb-4 font-mono font-bold">See Also</h3>
                         <a
                             href="https://medium.com/@agora4xyz"
                             target="_blank"

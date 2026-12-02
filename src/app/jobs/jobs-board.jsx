@@ -271,13 +271,13 @@ const JobsBoard = ({ jobs, unavailable = false }) => {
                                         <Briefcase size={16} />
                                         <span className="text-xs font-mono uppercase tracking-wider">{job.type}</span>
                                     </div>
-                                    <h3 className="text-2xl font-bold text-white group-hover:text-cyan-300 transition-colors leading-tight">
+                                    <h2 className="text-2xl font-bold text-white group-hover:text-cyan-300 transition-colors leading-tight">
                                         {job.applicationOpen === false ? job.title : (
                                             <Link href={jobPath(job)} className="text-inherit no-underline">
                                                 {job.title}
                                             </Link>
                                         )}
-                                    </h3>
+                                    </h2>
                                 </div>
                                 <div className="bg-white/5 p-2 rounded-xl border border-white/10 group-hover:scale-110 group-hover:bg-cyan-500/20 transition-all duration-300">
                                     <Zap size={20} className="text-cyan-400" />

@@ -236,6 +236,8 @@
 }
 
 .enquiry-submit {
+    /* The darker accent passes WCAG AA contrast with white text. */
+    background-color: #2563eb;
     border: none;
     cursor: pointer;
     font-size: 1rem;
@@ -252,4 +254,8 @@
     width: 1px;
     height: 1px;
     overflow: hidden;
+}
+
+.enquiry-submit:hover {
+    background-color: #1d4ed8;
 }
