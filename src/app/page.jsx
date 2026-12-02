@@ -6,7 +6,10 @@ import Carousel from '../components/common/Carousel.jsx';
 import Accordion from '../components/common/Accordion.jsx';
 
 import BeamsWrapper from '../components/common/BeamsWrapper';
-import Link from 'next/link';
+import TrackedLink from '@/components/analytics/TrackedLink';
+import { jsonLdString, organizationJsonLd, pageMetadata } from '@/lib/seo';
+
+export const metadata = pageMetadata({ path: '/' });
 import Image from 'next/image';
 import { cn } from "@/lib/utils";
 import Marquee from "@/components/magicui/marquee";
@@ -80,6 +83,10 @@ const HomePage = () => {
 
     return (
         <main className="overflow-x-hidden w-full relative bg-[#00244b] min-h-screen">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: jsonLdString(organizationJsonLd()) }}
+            />
             {/* Global Ripple Background */}
             <div className="fixed inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-[#006d9630] via-[#00244b] to-[#00244b] pointer-events-none -z-50" />
             <div className="fixed inset-0 bg-[radial-gradient(800px_circle_at_top_center,_#67bed915,_transparent)] pointer-events-none -z-50" />
@@ -122,9 +129,9 @@ const HomePage = () => {
                                 [&nbsp;<span className="text-gray-400">COMING_SOON</span>&nbsp;]
                             </div>
                         </button>
-                        <Link prefetch={true} href="/jobs" className="font-mono text-sm md:text-base text-white px-8 py-3 bg-white/[0.05] border border-white/10 rounded backdrop-blur-md hover:bg-white/10 hover:border-cyan-500/50 transition-all duration-300 group flex items-center justify-center">
+                        <TrackedLink ctaId="view_jobs" ctaLocation="hero" prefetch={true} href="/jobs" className="font-mono text-sm md:text-base text-white px-8 py-3 bg-white/[0.05] border border-white/10 rounded backdrop-blur-md hover:bg-white/10 hover:border-cyan-500/50 transition-all duration-300 group flex items-center justify-center">
                             [&nbsp;<span className="text-cyan-400 group-hover:text-cyan-300">VIEW_JOBS</span>&nbsp;]
-                        </Link>
+                        </TrackedLink>
                     </div>
 
                 </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
+import { track as trackEvent, currentPath } from '@/lib/analytics';
 import {
     CheckCircle2,
     ArrowRight,
@@ -218,11 +219,12 @@ const LaserStreamSection = () => {
 
                     {/* 'See Also' Bottom Card */}
                     <div className="pt-8 border-t border-gray-800/50 mt-8">
-                        <h4 className="text-[10px] text-gray-500 uppercase tracking-[0.2em] mb-4 font-mono font-bold">See Also</h4>
+                        <h3 className="text-[10px] text-gray-500 uppercase tracking-[0.2em] mb-4 font-mono font-bold">See Also</h3>
                         <a
                             href="https://medium.com/@agora4xyz"
                             target="_blank"
                             rel="noopener noreferrer"
+                            onClick={() => trackEvent('outbound_contact_clicked', { channel: 'medium', source_page: currentPath() })}
                             className="group border border-gray-800 bg-gray-900/30 p-4 rounded-xl flex items-center justify-between cursor-pointer hover:border-gray-700 hover:bg-gray-900/50 transition-all block"
                         >
                             <div className="flex items-center">

@@ -3,6 +3,7 @@ import { StaffShell } from './staff-shell';
 
 export const metadata = {
     title: 'Agora Staff',
+    robots: { index: false, follow: false },
 };
 
 // Every staff route renders inside the token scope. Verified members get the

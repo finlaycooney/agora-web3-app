@@ -1,10 +1,12 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import FaultyTerminal from './FaultyTerminal';
 import { track } from '@vercel/analytics';
+import { track as trackEvent, currentPath } from '@/lib/analytics';
 
 const TheHandshake = () => {
 
@@ -112,7 +114,10 @@ const TheHandshake = () => {
                             href="https://t.me/fincooney"
                             target="_blank"
                             rel="noopener noreferrer"
-                            onClick={() => track('Contact Clicked', { platform: 'Telegram' })}
+                            onClick={() => {
+                                track('Contact Clicked', { platform: 'Telegram' });
+                                trackEvent('outbound_contact_clicked', { channel: 'telegram', source_page: currentPath() });
+                            }}
                             className="mt-auto self-start bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 hover:text-cyan-300 border border-cyan-500/30 px-8 py-4 rounded-full font-mono text-sm tracking-widest uppercase transition-all duration-300 flex items-center gap-3 hover:shadow-[0_0_20px_rgba(6,182,212,0.5)] group-hover:px-10"
                         >
                             [ CONTACT_AGORA4 ] <ArrowRight size={16} />
@@ -127,13 +132,16 @@ const TheHandshake = () => {
                                 Join the index and map your proof-of-work to high-conviction protocols.
                             </p>
                         </div>
-                        <a
+                        <Link
                             href="/jobs"
-                            onClick={() => track('Jobs Browse Clicked', { platform: 'site' })}
+                            onClick={() => {
+                                track('Jobs Browse Clicked', { platform: 'site' });
+                                trackEvent('cta_clicked', { cta_id: 'browse_signal', location: 'inline', source_page: currentPath() });
+                            }}
                             className="mt-auto self-start bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 hover:text-emerald-300 border border-emerald-500/30 px-8 py-4 rounded-full font-mono text-sm tracking-widest uppercase transition-all duration-300 flex items-center gap-3 hover:shadow-[0_0_20px_rgba(16,185,129,0.5)] group-hover:px-10"
                         >
                             [ BROWSE_SIGNAL ] <ArrowRight size={16} />
-                        </a>
+                        </Link>
                     </div>
 
                 </div>

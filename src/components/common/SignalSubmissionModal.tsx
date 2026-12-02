@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, CheckCircle, Upload, Check } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import { track } from '@/lib/analytics';
 import {
     CV_ACCEPT_ATTRIBUTE,
     isApplicationReference,
@@ -221,6 +222,13 @@ const SignalSubmissionModal: React.FC<SignalSubmissionModalProps> = ({
 
             if (response.ok && result?.success && isApplicationReference(result.refId)) {
                 setSubmissionRefId(result.refId);
+                // Fired only after the server confirmed the application was
+                // saved. A CV is mandatory and stored before the save, so a
+                // confirmed application always has one.
+                track('job_application_submitted', {
+                    job_id: fieldValidation.job.id,
+                    cv_uploaded: true,
+                });
                 setTerminalLines(prev => [...prev, "> SIGNAL_RECEIVED.", "> HANDSHAKE_COMPLETE."]);
                 setStep('success');
                 confetti({

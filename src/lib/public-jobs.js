@@ -42,4 +42,12 @@ export const mapPublicJob = (row) => ({
     className: 'md:col-span-1',
     company: row.company?.name ?? null,
     applicationOpen: row.applicationOpen,
+    // Raw structured fields from the same stealth-safe projection, used for
+    // JobPosting structured data and analytics properties.
+    employmentType: row.employmentType ?? null,
+    workplaceMode: row.workplaceMode ?? null,
+    locations: Array.isArray(row.locations) ? row.locations : [],
+    remoteRegions: Array.isArray(row.remoteRegions) ? row.remoteRegions : [],
+    compensation: row.compensation ?? null,
+    companyIsStealth: Boolean(row.company?.description) || row.company?.name === 'Stealth company',
 });
