@@ -1,6 +1,6 @@
 # agora4.xyz UI and layout research: brief
 
-Status: **draft v2, awaiting Fin's approval** · Interview held 2–3 Dec 2026 · Scope: structure and layout only (brand identity is a separate workstream)
+Status: **approved by Fin, 3 Dec 2026** · Interview held 2–3 Dec 2026 · Scope: structure and layout only (brand identity is a separate workstream)
 
 ## What the site must do
 A client-first site whose main job is to build credibility. It should feel formal, modern and minimal, and make it **obvious what Agora does** within seconds, with nothing gimmicky. Three words: **credible, well-informed, strong track record.**
