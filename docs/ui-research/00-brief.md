@@ -1,9 +1,9 @@
 # agora4.xyz UI and layout research: brief
 
-Status: **draft, awaiting Fin's approval** · Interview held 2–3 Dec 2026 · Scope: structure and layout only (brand identity is a separate workstream)
+Status: **draft v2, awaiting Fin's approval** · Interview held 2–3 Dec 2026 · Scope: structure and layout only (brand identity is a separate workstream)
 
 ## What the site must do
-A client-first site whose main job is to build credibility. It should feel formal, modern and minimal, and make it **obvious what Agora does** within seconds, with nothing gimmicky (Fin's reference: efferd.com, "easy to use, minimal, obvious"). Three words: **credible, well-informed, strong track record.**
+A client-first site whose main job is to build credibility. It should feel formal, modern and minimal, and make it **obvious what Agora does** within seconds, with nothing gimmicky. Three words: **credible, well-informed, strong track record.**
 
 ## Positioning
 - Highly technical recruiters for **crypto, quant and fintech** (in that order). Network: US and EU (London, NYC, Chicago), plus APAC.
@@ -28,7 +28,9 @@ Home · For companies (early-stage / scaling) · For candidates · Jobs list wit
 
 **Apply flow:** Google sign-in optional. If not using Google, email is required. CV *or* LinkedIn/X URL.
 
-**Keep from the current site:** the carousel (see open point 1).
+**Keep from the current site:** the scrolling client-logo strip.
+
+**Starting point for the build:** the templates on efferd.com. The wireframes should map each section to an Efferd template block where one fits, so the build can start from them. Brand styling then comes from the brand workstream.
 
 ## Proof Fin can use (confirmed)
 - 55 placements at Agora; 100+ across the founders' careers.
@@ -38,15 +40,11 @@ Home · For companies (early-stage / scaling) · For candidates · Jobs list wit
 - Testimonials likely from Thea.ai, Atum, Accountable and Reya, plus candidates. Team bios and photos to be produced. Plenty of market data available for insights.
 
 ## Constraints
-- Fin maintains content himself, without a developer (assumed; see open point 2). The staff UI for jobs and applications is being built separately, and jobs will come from Agora's backend.
+- Fin edits content himself, without a developer, so case studies, insights, team and jobs need a CMS or the staff UI. The staff UI for jobs and applications is being built separately, and jobs will come from Agora's backend.
 - Logo, colour and type come from the brand workstream. Wireframes stay greyscale.
 - No app, Supabase or Vercel changes in this work.
 
 ## Research scope (Phase 1)
 - **Competitors:** Bull Moose (Fin: "feels like dodgy Squarespace"), Plexus, Odiin, ppl3, Eos, **plus the traditional recruiters that rank first on Google for "software recruiters"**. Recruitblock.io is the example to avoid (looks AI-made).
-- **References:** efferd.com, minimal.gallery picks, crypto VCs, trading firms, premium fintechs, executive search firms.
+- **References:** the efferd.com templates (inventory of the blocks available, mapped to our pages), minimal.gallery picks, crypto VCs, trading firms, premium fintechs, executive search firms.
 - **Avoid:** excess blank space, a self-congratulatory tone, fade-in text.
-
-## Open points to confirm
-1. "The carousel": the scrolling client-logo strip on the homepage, or the Q&A card carousel? (Both exist today.)
-2. "Me" maintaining content means you edit pages yourself without a developer, so case studies, insights and team need a CMS or the staff UI. Right?
