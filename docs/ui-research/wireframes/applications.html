@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My applications · agora4 wireframe</title><link rel="stylesheet" href="wireframe.css"></head>
+<body>
+<header class="wf site-header"><span class="lbl">Header · Efferd Header 1 (F)</span>
+<div class="container hdr">
+  <a class="logo" href="home.html" aria-label="Home">LOGO</a>
+  <nav class="nav" aria-label="Main">
+    <span class="dd"><a href="for-companies-early-stage.html">For companies ▾</a>
+      <span class="dd-menu"><a href="for-companies-early-stage.html">Early-stage</a><a href="for-companies-scaling.html">Scaling teams</a></span></span>
+    <a href="jobs.html">Jobs</a>
+    <a href="case-study.html">Case studies</a>
+    <a href="insights.html">Insights</a>
+    <a href="about.html">About</a>
+  </nav>
+  <div class="hdr-right">
+    <a class="link signin" href="applications.html">Sign in</a>
+    <a class="btn primary small" href="contact.html">Book a call</a>
+    <details class="mobile-nav"><summary class="btn small">Menu</summary>
+      <div class="drawer">
+        <a href="for-companies-early-stage.html">For companies: Early-stage</a>
+        <a href="for-companies-scaling.html">For companies: Scaling teams</a>
+        <a href="jobs.html">Jobs</a>
+        <a href="for-candidates.html">For candidates</a>
+        <a href="case-study.html">Case studies</a>
+        <a href="insights.html">Insights</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="applications.html">Sign in</a>
+      </div></details>
+  </div>
+</div></header>
+<main>
+<section class="wf tight"><span class="lbl">Account bar · Efferd App Shell 1 (F), simplified (no sidebar)</span><div class="container"><div class="tabs"><a class="on" href="applications.html">My applications</a><a href="#">Profile</a><a href="#">Sign out</a></div></div></section>
+<section class="wf tight"><span class="lbl">Page head · custom</span><div class="container"><div class="actions" style="justify-content:space-between;margin:0"><div><h1 style="font-size:34px">My applications</h1><p class="muted"><span class="ph">[Placeholder: 3]</span> applications · a dot marks anything updated since your last visit</p></div><a class="btn" href="jobs.html">Browse roles</a></div></div></section>
+<section class="wf "><span class="lbl">Application cards · custom (status tracker)</span><div class="container"><div class="grid g2"><div class="card"><p><span class="tag">Interviewing with the client</span></p><h3><span class="ph">[Placeholder: Senior Rust Engineer]</span></h3><p class="muted small"><span class="ph">[Placeholder: Seed-stage L2 protocol]</span> · Applied <span class="ph">[Placeholder: date]</span></p>
+<div class="tracker"><div class="done">Received<br><span class="mono"><span class="ph">[Placeholder: date]</span></span></div><div class="done">In conversation with Agora<br><span class="mono"><span class="ph">[Placeholder: date]</span></span></div><div class="now">Interviewing with the client<br><span class="mono"><span class="ph">[Placeholder: date]</span></span></div><div class="">Offer stage<br><span class="mono"></span></div><div class="">Placed<br><span class="mono"></span></div></div>
+<p class="small"><strong>Next:</strong> <span class="ph">[Placeholder: Stage 2 of 3: technical interview]</span></p>
+<div class="actions" style="justify-content:space-between;margin-top:8px"><span class="small muted">Recruiter: <span class="ph">[Placeholder: name]</span> · <a href="#">email</a></span><span><a class="link small" href="job-detail.html">View role</a> &nbsp; <a class="link small" href="#">Withdraw</a></span></div></div><div class="card"><p><span class="tag">Received</span></p><h3><span class="ph">[Placeholder: Quantitative Researcher]</span></h3><p class="muted small"><span class="ph">[Placeholder: Crypto market maker]</span> · Applied <span class="ph">[Placeholder: date]</span></p>
+<div class="tracker"><div class="now">Received<br><span class="mono"><span class="ph">[Placeholder: date]</span></span></div><div class="">In conversation with Agora<br><span class="mono"></span></div><div class="">Interviewing with the client<br><span class="mono"></span></div><div class="">Offer stage<br><span class="mono"></span></div><div class="">Placed<br><span class="mono"></span></div></div>
+<p class="small"><strong>Next:</strong> <span class="ph">[Placeholder: A recruiter reads every application]</span></p>
+<div class="actions" style="justify-content:space-between;margin-top:8px"><span class="small muted">Recruiter: <span class="ph">[Placeholder: name]</span> · <a href="#">email</a></span><span><a class="link small" href="job-detail.html">View role</a> &nbsp; <a class="link small" href="#">Withdraw</a></span></div></div></div><p class="note">Status labels map from internal stages: Review → Received, Initial screen → In conversation with Agora, Interview → Interviewing with the client, Offer → Offer stage, Hired → Placed. Mobile shows the stepper vertically. Email sent on every change.</p></div></section>
+<section class="wf alt"><span class="lbl">Closed applications · custom</span><div class="container"><h3>Closed</h3><div class="card" style="opacity:.6"><p><span class="tag">Not progressing</span></p><h3><span class="ph">[Placeholder: Founding Backend Engineer]</span></h3><p class="muted small"><span class="ph">[Placeholder: Pre-seed DeFi infrastructure]</span> · Applied <span class="ph">[Placeholder: date]</span></p>
+<div class="tracker"><div class="done">Received<br><span class="mono"></span></div><div class="">In conversation with Agora<br><span class="mono"></span></div><div class="">Interviewing with the client<br><span class="mono"></span></div><div class="">Offer stage<br><span class="mono"></span></div><div class="">Placed<br><span class="mono"></span></div></div>
+<p class="small"><strong>Next:</strong> <span class="ph">[Placeholder: one kind sentence; option: keep me in mind for similar roles]</span></p>
+<div class="actions" style="justify-content:space-between;margin-top:8px"><span class="small muted">Recruiter: <span class="ph">[Placeholder: name]</span> · <a href="#">email</a></span><span><a class="link small" href="job-detail.html">View role</a> &nbsp; <a class="link small" href="#">Withdraw</a></span></div></div></div></section>
+<section class="wf tight"><span class="lbl">Profile prompt · Efferd Settings 4 (F)</span><div class="container"><div class="split"><div><h3>Your profile</h3><p class="small muted">CV on file: <span class="ph">[Placeholder: cv.pdf]</span> · Email updates: on</p></div><div class="actions" style="margin-top:0"><a class="btn" href="#">Edit profile</a><a class="link small" href="#">Delete account</a></div></div></div></section>
+</main>
+<section class="wf alt"><span class="lbl">Footer · Efferd Footer 2 (F)</span><div class="container">
+<div class="footer-cols">
+  <div><h4>Companies</h4><a href="for-companies-early-stage.html">Early-stage</a><a href="for-companies-scaling.html">Scaling teams</a><a href="case-study.html">Case studies</a><a href="contact.html">Book a call</a></div>
+  <div><h4>Candidates</h4><a href="jobs.html">Jobs</a><a href="for-candidates.html">For candidates</a><a href="apply.html">Send us your profile</a><a href="applications.html">My applications</a></div>
+  <div><h4>Agora</h4><a href="about.html">About and team</a><a href="insights.html">Insights</a><a href="contact.html">Contact</a><a href="#">LinkedIn</a><a href="#">X</a></div>
+  <div><h4>Legal</h4><a href="#">Privacy</a><a href="#">Candidate privacy</a><a href="#">Terms</a><a href="#">Cookies</a></div>
+</div>
+<div class="footer-bottom">
+  <span>London · New York · Chicago · APAC <span class="ph">[Placeholder: offices or network? see Q16]</span></span>
+  <span>Agora only contacts candidates from <span class="ph">[Placeholder: @domain]</span> addresses and never asks for payment.</span>
+  <span>© <span class="ph">[Placeholder: legal entity]</span></span>
+</div></div></section>
+</body></html>
