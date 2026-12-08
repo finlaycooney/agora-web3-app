@@ -22,6 +22,7 @@ export default async function sitemap() {
             ...(latestJob ? { lastModified: latestJob } : {}),
         },
         { url: absoluteUrl('/for-employers'), changeFrequency: 'monthly', priority: 0.7 },
+        { url: absoluteUrl('/privacy'), changeFrequency: 'yearly', priority: 0.2 },
         ...openJobs.map((job) => ({
             url: absoluteUrl(jobPath(job)),
             changeFrequency: 'weekly',
