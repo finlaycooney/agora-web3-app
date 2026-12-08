@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { track as trackEvent, currentPath } from '@/lib/analytics';
 
 // This is the Footer component for your application.
@@ -24,6 +25,9 @@ const Footer = () => (
             </div>
             <p className="footer-copyright">&copy; 2025 Agora4, part of Agora Group Limited. All Rights Reserved.</p>
             <p className="text-sm text-gray-400 mt-2">Building the teams of the future.</p>
+            <p className="text-sm text-gray-400 mt-2">
+                <Link href="/privacy" prefetch={false} className="hover:text-white transition-colors duration-300">Privacy Policy</Link>
+            </p>
         </div>
     </footer>
 );
